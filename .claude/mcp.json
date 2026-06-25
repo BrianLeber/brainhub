@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "brainhub": {
+      "type": "http",
+      "url": "http://localhost:8000/mcp",
+      "description": "BrainHub knowledge and planning system. Tools: list/create/update/delete nodes, link nodes, semantic search, list projects."
+    }
+  }
+}

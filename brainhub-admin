@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Run BrainHub admin agent inside the API container
+set -e
+cd "$(dirname "$0")"
+docker compose exec api python3 /app/admin-agent/agent.py "$@"
