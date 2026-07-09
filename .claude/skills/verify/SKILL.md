@@ -30,6 +30,13 @@ Gotchas learned:
 
 Direct, no proxy prefix: `curl http://localhost:8000/nodes?q=...`, `/search/query` (POST), `/projects`, `/health`. The frontend proxies `/api/*` → strips the prefix.
 
+Since 2026-07-09 everything except `/health` requires the API token:
+```bash
+TOKEN=$(grep BRAINHUB_API_TOKEN .env | cut -d= -f2)
+curl -H "Authorization: Bearer $TOKEN" http://localhost:8000/projects
+```
+The browser needs no token (the Vite proxy injects it) — headless UI tests are unaffected.
+
 ## Typecheck (not verification, but cheap)
 
 ```bash
