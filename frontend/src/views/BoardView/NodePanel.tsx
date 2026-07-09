@@ -4,6 +4,7 @@ import { X, Save, Trash2, FileText } from 'lucide-react'
 import { TIPTAP_EXTENSIONS } from '../../lib/tiptap'
 import { useNode, useUpdateNode, useDeleteNode, useProject } from '../../api/hooks'
 import { useAppStore } from '../../store/app'
+import { useIsMobile } from '../../lib/useIsMobile'
 
 export function NodePanel({ nodeId, onClose }: { nodeId: string; onClose: () => void }) {
   const { data: node } = useNode(nodeId)
@@ -14,6 +15,7 @@ export function NodePanel({ nodeId, onClose }: { nodeId: string; onClose: () => 
 
   const [title, setTitle] = useState('')
   const [saved, setSaved] = useState(true)
+  const isMobile = useIsMobile()
 
   const editor = useEditor({
     extensions: TIPTAP_EXTENSIONS,
@@ -67,7 +69,12 @@ export function NodePanel({ nodeId, onClose }: { nodeId: string; onClose: () => 
   }
 
   return (
-    <aside style={{
+    <aside style={isMobile ? {
+      // Mobile: full-screen overlay instead of a docked panel
+      position: 'fixed', inset: 0, zIndex: 800,
+      background: 'var(--surface)',
+      display: 'flex', flexDirection: 'column', overflow: 'hidden',
+    } : {
       width: 400, flexShrink: 0, height: '100%',
       background: 'var(--surface)', borderLeft: '1px solid var(--border)',
       display: 'flex', flexDirection: 'column', overflow: 'hidden',

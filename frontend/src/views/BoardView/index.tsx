@@ -8,6 +8,7 @@ import { CSS } from '@dnd-kit/utilities'
 import { Plus, GripVertical } from 'lucide-react'
 import { useAppStore } from '../../store/app'
 import { useNodes, useUpdateNode, useCreateNode, useProject } from '../../api/hooks'
+import { useIsMobile } from '../../lib/useIsMobile'
 import { NodePanel } from './NodePanel'
 import type { Node, BoardColumn } from '../../api/types'
 
@@ -31,7 +32,7 @@ function TaskCard({ node, onOpen }: { node: Node; onOpen: (n: Node) => void }) {
       }}
       onClick={() => onOpen(node)}
     >
-      <span {...attributes} {...listeners} style={{ color: 'var(--text-muted)', marginTop: 2, cursor: 'grab', flexShrink: 0 }}>
+      <span {...attributes} {...listeners} style={{ color: 'var(--text-muted)', marginTop: 2, cursor: 'grab', flexShrink: 0, touchAction: 'none' }}>
         <GripVertical size={14} />
       </span>
       <div style={{ flex: 1 }}>
@@ -52,16 +53,19 @@ function TaskCard({ node, onOpen }: { node: Node; onOpen: (n: Node) => void }) {
 }
 
 function Column({
-  column, nodes, onOpen, onAddCard,
+  column, nodes, onOpen, onAddCard, isMobile,
 }: {
   column: BoardColumn
   nodes: Node[]
   onOpen: (n: Node) => void
   onAddCard: (colName: string) => void
+  isMobile: boolean
 }) {
   return (
     <div style={{
-      width: 280, flexShrink: 0, display: 'flex', flexDirection: 'column', gap: 8,
+      width: isMobile ? 'calc(100vw - 56px)' : 280, maxWidth: 300,
+      flexShrink: 0, display: 'flex', flexDirection: 'column', gap: 8,
+      scrollSnapAlign: isMobile ? 'start' : undefined,
     }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '0 2px 4px' }}>
         <span style={{ width: 10, height: 10, borderRadius: '50%', background: column.color }} />
@@ -104,6 +108,7 @@ export function BoardView() {
   const createNode = useCreateNode()
   const [activeNode, setActiveNode] = useState<Node | null>(null)
   const [openCardId, setOpenCardId] = useState<string | null>(null)
+  const isMobile = useIsMobile()
 
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }))
 
@@ -154,8 +159,10 @@ export function BoardView() {
       <DndContext sensors={sensors} collisionDetection={closestCorners}
                   onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
         <div style={{
-          display: 'flex', gap: 16, padding: 20, overflowX: 'auto', height: '100%',
+          display: 'flex', gap: isMobile ? 12 : 16, padding: isMobile ? 12 : 20,
+          overflowX: 'auto', height: '100%',
           alignItems: 'flex-start', flex: 1,
+          scrollSnapType: isMobile ? 'x proximity' : undefined,
         }}>
           {columns.map(col => (
             <Column
@@ -164,6 +171,7 @@ export function BoardView() {
               nodes={nodesByColumn(col.name)}
               onOpen={n => setOpenCardId(n.id)}
               onAddCard={handleAddCard}
+              isMobile={isMobile}
             />
           ))}
         </div>

@@ -6,6 +6,7 @@ import {
 import { ArrowUpDown, Plus, Trash2 } from 'lucide-react'
 import { useAppStore } from '../../store/app'
 import { useNodes, useDeleteNode, useCreateNode, useUpdateNode } from '../../api/hooks'
+import { useIsMobile } from '../../lib/useIsMobile'
 import type { NodeSummary, Tag } from '../../api/types'
 
 const col = createColumnHelper<NodeSummary>()
@@ -121,6 +122,7 @@ export function TableView() {
   const [statusFilter, setStatusFilter] = useState('')
   const [newTitle, setNewTitle] = useState('')
   const [newType, setNewType] = useState<string>('task')
+  const isMobile = useIsMobile()
 
   const { data: result, isLoading } = useNodes({
     project_id: activeProjectId || undefined,
@@ -163,7 +165,7 @@ export function TableView() {
           value={globalFilter}
           onChange={e => setGlobalFilter(e.target.value)}
           placeholder="Filter…"
-          style={{ width: 180 }}
+          style={isMobile ? { flex: 1, minWidth: 110 } : { width: 180 }}
         />
         <select value={typeFilter} onChange={e => setTypeFilter(e.target.value)} style={{ width: 110 }}>
           <option value="">All types</option>
@@ -172,13 +174,15 @@ export function TableView() {
           <option value="record">Record</option>
           <option value="note">Note</option>
         </select>
-        <input
-          value={statusFilter}
-          onChange={e => setStatusFilter(e.target.value)}
-          placeholder="Status…"
-          style={{ width: 130 }}
-        />
-        <div style={{ marginLeft: 'auto', display: 'flex', gap: 6, alignItems: 'center' }}>
+        {!isMobile && (
+          <input
+            value={statusFilter}
+            onChange={e => setStatusFilter(e.target.value)}
+            placeholder="Status…"
+            style={{ width: 130 }}
+          />
+        )}
+        <div style={{ marginLeft: 'auto', display: 'flex', gap: 6, alignItems: 'center', flex: isMobile ? '1 1 100%' : undefined }}>
           <select value={newType} onChange={e => setNewType(e.target.value)} style={{ width: 90 }}>
             <option value="task">task</option>
             <option value="doc">doc</option>
@@ -190,7 +194,7 @@ export function TableView() {
             onChange={e => setNewTitle(e.target.value)}
             onKeyDown={e => { if (e.key === 'Enter') handleAdd() }}
             placeholder="New node title…"
-            style={{ width: 200 }}
+            style={isMobile ? { flex: 1, minWidth: 100 } : { width: 200 }}
           />
           <button
             onClick={handleAdd}

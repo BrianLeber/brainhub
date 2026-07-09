@@ -9,6 +9,7 @@ import 'reactflow/dist/style.css'
 import { useAppStore } from '../../store/app'
 import { useNodes, useCreateLink } from '../../api/hooks'
 import { api } from '../../api/client'
+import { useIsMobile } from '../../lib/useIsMobile'
 import type { NodeSummary } from '../../api/types'
 
 const TYPE_COLORS: Record<string, string> = {
@@ -56,6 +57,7 @@ function layoutNodes(nodes: NodeSummary[]): RFNode[] {
 
 export function GraphView() {
   const { activeProjectId } = useAppStore()
+  const isMobile = useIsMobile()
   const { data: result } = useNodes({ project_id: activeProjectId || undefined, limit: 200 })
   const createLink = useCreateLink()
   const [rfNodes, setRfNodes, onNodesChange] = useNodesState([])
@@ -142,13 +144,15 @@ export function GraphView() {
       >
         <Background color="#2e3347" gap={20} />
         <Controls />
-        <MiniMap nodeColor={n => TYPE_COLORS[(n.data as any).type] || '#64748b'} />
+        {!isMobile && <MiniMap nodeColor={n => TYPE_COLORS[(n.data as any).type] || '#64748b'} />}
       </ReactFlow>
-      <div style={{ position: 'absolute', bottom: 12, left: '50%', transform: 'translateX(-50%)',
-                    background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 6,
-                    padding: '4px 12px', fontSize: 11, color: 'var(--text-muted)' }}>
-        Drag between nodes to create links · Scroll to zoom
-      </div>
+      {!isMobile && (
+        <div style={{ position: 'absolute', bottom: 12, left: '50%', transform: 'translateX(-50%)',
+                      background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 6,
+                      padding: '4px 12px', fontSize: 11, color: 'var(--text-muted)' }}>
+          Drag between nodes to create links · Scroll to zoom
+        </div>
+      )}
     </div>
   )
 }

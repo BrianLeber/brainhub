@@ -184,7 +184,7 @@ function PaletteBody() {
       }}
     >
       <div style={{
-        width: 'min(560px, 92vw)', marginTop: '12vh',
+        width: 'min(560px, 94vw)', marginTop: 'min(12vh, 60px)',
         background: 'var(--surface)', border: '1px solid var(--border)',
         borderRadius: 10, boxShadow: '0 16px 48px rgba(0,0,0,0.5)',
         overflow: 'hidden', display: 'flex', flexDirection: 'column',

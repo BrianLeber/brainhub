@@ -4,17 +4,8 @@ import { Plus, FileText, Save, ChevronLeft, Menu } from 'lucide-react'
 import { TIPTAP_EXTENSIONS } from '../../lib/tiptap'
 import { useAppStore } from '../../store/app'
 import { useNodes, useNode, useUpdateNode, useCreateNode } from '../../api/hooks'
+import { useIsMobile } from '../../lib/useIsMobile'
 import type { NodeSummary } from '../../api/types'
-
-function useIsMobile(breakpoint = 640) {
-  const [isMobile, setIsMobile] = useState(() => window.innerWidth < breakpoint)
-  useEffect(() => {
-    const fn = () => setIsMobile(window.innerWidth < breakpoint)
-    window.addEventListener('resize', fn)
-    return () => window.removeEventListener('resize', fn)
-  }, [breakpoint])
-  return isMobile
-}
 
 function DocList({ onSelect, selectedId }: { onSelect: (id: string) => void; selectedId: string | null }) {
   const { activeProjectId } = useAppStore()

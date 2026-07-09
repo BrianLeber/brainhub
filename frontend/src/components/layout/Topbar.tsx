@@ -1,21 +1,65 @@
 import { useState } from 'react'
-import { Search, X } from 'lucide-react'
+import { Search, X, Menu } from 'lucide-react'
 import { useAppStore } from '../../store/app'
 import { useProjects } from '../../api/hooks'
 import { useSemanticSearch } from '../../api/hooks'
+import { useIsMobile } from '../../lib/useIsMobile'
 import type { SimilarResult } from '../../api/types'
 
 export function Topbar() {
-  const { activeProjectId, currentView } = useAppStore()
+  const { activeProjectId, currentView, setSidebarOpen, setPaletteOpen } = useAppStore()
   const { data: projects } = useProjects()
   const [query, setQuery] = useState('')
   const [searching, setSearching] = useState(false)
+  const isMobile = useIsMobile()
 
   const project = projects?.find(p => p.id === activeProjectId)
   const { data: results } = useSemanticSearch(query, searching && query.length > 2)
 
   const VIEW_LABELS: Record<string, string> = {
     board: 'Board', table: 'Table', wiki: 'Wiki', graph: 'Graph'
+  }
+
+  if (isMobile) {
+    return (
+      <header style={{
+        height: 48,
+        borderBottom: '1px solid var(--border)',
+        display: 'flex',
+        alignItems: 'center',
+        padding: '0 8px 0 4px',
+        gap: 6,
+        background: 'var(--surface)',
+        flexShrink: 0,
+      }}>
+        <button
+          onClick={() => setSidebarOpen(true)}
+          title="Open menu"
+          style={{ display: 'flex', alignItems: 'center', padding: 10, color: 'var(--text)', borderRadius: 6 }}
+        >
+          <Menu size={20} />
+        </button>
+        <span style={{
+          color: 'var(--text-muted)', fontSize: 13, flex: 1, minWidth: 0,
+          overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
+        }}>
+          {project ? (
+            <>
+              <span style={{ color: 'var(--text)' }}>{project.name}</span>
+              <span style={{ margin: '0 6px' }}>/</span>
+            </>
+          ) : null}
+          {VIEW_LABELS[currentView]}
+        </span>
+        <button
+          onClick={() => setPaletteOpen(true)}
+          title="Search"
+          style={{ display: 'flex', alignItems: 'center', padding: 10, color: 'var(--text-muted)', borderRadius: 6 }}
+        >
+          <Search size={18} />
+        </button>
+      </header>
+    )
   }
 
   return (
