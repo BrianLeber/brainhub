@@ -49,7 +49,8 @@ async def get_node_links(node_id: str, db: AsyncSession = Depends(get_db)):
         nodes_result = await db.execute(
             select(Node).where(Node.id.in_(linked_ids))
         )
-        nodes_map = {n.id: n for n in nodes_result.scalars().all()}
+        # Node.tags is lazy="joined"; joined collection loads require unique()
+        nodes_map = {n.id: n for n in nodes_result.scalars().unique().all()}
     else:
         nodes_map = {}
 
