@@ -8,6 +8,7 @@ import { CSS } from '@dnd-kit/utilities'
 import { Plus, GripVertical } from 'lucide-react'
 import { useAppStore } from '../../store/app'
 import { useNodes, useUpdateNode, useCreateNode, useProject } from '../../api/hooks'
+import { NodePanel } from './NodePanel'
 import type { Node, BoardColumn } from '../../api/types'
 
 function TaskCard({ node, onOpen }: { node: Node; onOpen: (n: Node) => void }) {
@@ -95,58 +96,6 @@ function Column({
   )
 }
 
-interface CardModalProps {
-  node: Node
-  onClose: () => void
-}
-
-function CardModal({ node, onClose }: CardModalProps) {
-  const updateNode = useUpdateNode()
-  const [title, setTitle] = useState(node.title)
-
-  const save = async () => {
-    if (title !== node.title) {
-      await updateNode.mutateAsync({ id: node.id, title })
-    }
-    onClose()
-  }
-
-  return (
-    <div style={{
-      position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.6)', zIndex: 200,
-      display: 'flex', alignItems: 'center', justifyContent: 'center',
-    }} onClick={onClose}>
-      <div onClick={e => e.stopPropagation()} style={{
-        background: 'var(--surface)', border: '1px solid var(--border)',
-        borderRadius: 12, padding: 24, width: 480, maxWidth: '90vw',
-      }}>
-        <input
-          value={title}
-          onChange={e => setTitle(e.target.value)}
-          style={{ width: '100%', fontSize: 18, fontWeight: 600, background: 'transparent',
-                   border: 'none', borderBottom: '1px solid var(--border)', padding: '0 0 8px',
-                   marginBottom: 16, borderRadius: 0 }}
-          onKeyDown={e => { if (e.key === 'Enter') save() }}
-        />
-        <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 16 }}>
-          Type: {node.type} &nbsp;·&nbsp; Status: {node.status || 'none'} &nbsp;·&nbsp;
-          Updated: {new Date(node.updated_at).toLocaleDateString()}
-        </div>
-        <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
-          <button onClick={onClose} style={{ padding: '6px 14px', borderRadius: 6,
-                   background: 'var(--surface2)', color: 'var(--text-muted)' }}>
-            Cancel
-          </button>
-          <button onClick={save} style={{ padding: '6px 14px', borderRadius: 6,
-                   background: 'var(--accent)', color: '#fff', fontWeight: 600 }}>
-            Save
-          </button>
-        </div>
-      </div>
-    </div>
-  )
-}
-
 export function BoardView() {
   const { activeProjectId } = useAppStore()
   const { data: project } = useProject(activeProjectId || '')
@@ -154,7 +103,7 @@ export function BoardView() {
   const updateNode = useUpdateNode()
   const createNode = useCreateNode()
   const [activeNode, setActiveNode] = useState<Node | null>(null)
-  const [openCard, setOpenCard] = useState<Node | null>(null)
+  const [openCardId, setOpenCardId] = useState<string | null>(null)
 
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }))
 
@@ -201,18 +150,19 @@ export function BoardView() {
   }
 
   return (
-    <>
+    <div style={{ display: 'flex', height: '100%', overflow: 'hidden' }}>
       <DndContext sensors={sensors} collisionDetection={closestCorners}
                   onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
         <div style={{
-          display: 'flex', gap: 16, padding: 20, overflowX: 'auto', height: '100%', alignItems: 'flex-start',
+          display: 'flex', gap: 16, padding: 20, overflowX: 'auto', height: '100%',
+          alignItems: 'flex-start', flex: 1,
         }}>
           {columns.map(col => (
             <Column
               key={col.id}
               column={col}
               nodes={nodesByColumn(col.name)}
-              onOpen={setOpenCard}
+              onOpen={n => setOpenCardId(n.id)}
               onAddCard={handleAddCard}
             />
           ))}
@@ -228,7 +178,7 @@ export function BoardView() {
           ) : null}
         </DragOverlay>
       </DndContext>
-      {openCard && <CardModal node={openCard} onClose={() => setOpenCard(null)} />}
-    </>
+      {openCardId && <NodePanel key={openCardId} nodeId={openCardId} onClose={() => setOpenCardId(null)} />}
+    </div>
   )
 }

@@ -1,11 +1,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { useEditor, EditorContent } from '@tiptap/react'
-import StarterKit from '@tiptap/starter-kit'
-import Highlight from '@tiptap/extension-highlight'
-import TaskList from '@tiptap/extension-task-list'
-import TaskItem from '@tiptap/extension-task-item'
-import Link from '@tiptap/extension-link'
 import { Plus, FileText, Save, ChevronLeft, Menu } from 'lucide-react'
+import { TIPTAP_EXTENSIONS } from '../../lib/tiptap'
 import { useAppStore } from '../../store/app'
 import { useNodes, useNode, useUpdateNode, useCreateNode } from '../../api/hooks'
 import type { NodeSummary } from '../../api/types'
@@ -19,14 +15,6 @@ function useIsMobile(breakpoint = 640) {
   }, [breakpoint])
   return isMobile
 }
-
-const TIPTAP_EXTENSIONS = [
-  StarterKit,
-  Highlight,
-  TaskList,
-  TaskItem.configure({ nested: true }),
-  Link.configure({ openOnClick: false }),
-]
 
 function DocList({ onSelect, selectedId }: { onSelect: (id: string) => void; selectedId: string | null }) {
   const { activeProjectId } = useAppStore()
