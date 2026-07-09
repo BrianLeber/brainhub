@@ -49,10 +49,21 @@ export function Topbar() {
           placeholder="Semantic search…"
           style={{ paddingLeft: 28, paddingRight: 28, width: 220, fontSize: 13 }}
         />
-        {query && (
+        {query ? (
           <button onClick={() => { setQuery(''); setSearching(false) }}
             style={{ position: 'absolute', right: 8, color: 'var(--text-muted)' }}>
             <X size={13} />
+          </button>
+        ) : (
+          <button
+            onClick={() => useAppStore.getState().setPaletteOpen(true)}
+            title="Open command palette"
+            style={{
+              position: 'absolute', right: 6, fontSize: 10, color: 'var(--text-muted)',
+              border: '1px solid var(--border)', borderRadius: 4, padding: '1px 5px',
+            }}
+          >
+            ⌘K
           </button>
         )}
 

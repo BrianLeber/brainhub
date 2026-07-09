@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { Sidebar } from './components/layout/Sidebar'
 import { Topbar } from './components/layout/Topbar'
+import { CommandPalette } from './components/CommandPalette'
 import { BoardView } from './views/BoardView'
 import { TableView } from './views/TableView'
 import { WikiView } from './views/WikiView'
@@ -25,6 +26,7 @@ function MainContent() {
 export default function App() {
   return (
     <QueryClientProvider client={qc}>
+      <CommandPalette />
       <div style={{ display: 'flex', flexDirection: 'column', height: '100vh', overflow: 'hidden' }}>
         <Topbar />
         <div style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>

@@ -196,6 +196,11 @@ export function WikiView() {
   const [showList, setShowList] = useState(true)
   const isMobile = useIsMobile()
 
+  // Follow global navigation (topbar search, command palette) after mount
+  useEffect(() => {
+    if (activeNodeId) setSelectedId(activeNodeId)
+  }, [activeNodeId])
+
   const handleSelect = (id: string) => {
     setSelectedId(id)
     setActiveNode(id)
