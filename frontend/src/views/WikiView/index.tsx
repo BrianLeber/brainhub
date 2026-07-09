@@ -124,7 +124,7 @@ function Editor({ nodeId, onBack }: { nodeId: string; onBack?: () => void }) {
         <input
           value={title}
           onChange={e => { setTitle(e.target.value); setSaved(false) }}
-          style={{ flex: 1, fontSize: 22, fontWeight: 700, background: 'transparent',
+          style={{ flex: 1, minWidth: 0, fontSize: 22, fontWeight: 700, background: 'transparent',
                    border: 'none', padding: '8px 0', borderRadius: 0, color: 'var(--text)' }}
           placeholder="Untitled"
         />

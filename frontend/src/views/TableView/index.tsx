@@ -182,8 +182,8 @@ export function TableView() {
             style={{ width: 130 }}
           />
         )}
-        <div style={{ marginLeft: 'auto', display: 'flex', gap: 6, alignItems: 'center', flex: isMobile ? '1 1 100%' : undefined }}>
-          <select value={newType} onChange={e => setNewType(e.target.value)} style={{ width: 90 }}>
+        <div style={{ marginLeft: 'auto', display: 'flex', gap: 6, alignItems: 'center', flex: isMobile ? '1 1 100%' : undefined, minWidth: 0 }}>
+          <select value={newType} onChange={e => setNewType(e.target.value)} style={{ width: 90, flexShrink: 0 }}>
             <option value="task">task</option>
             <option value="doc">doc</option>
             <option value="note">note</option>
@@ -193,15 +193,16 @@ export function TableView() {
             value={newTitle}
             onChange={e => setNewTitle(e.target.value)}
             onKeyDown={e => { if (e.key === 'Enter') handleAdd() }}
-            placeholder="New node title…"
-            style={isMobile ? { flex: 1, minWidth: 100 } : { width: 200 }}
+            placeholder="New node…"
+            style={isMobile ? { flex: 1, minWidth: 0, width: 0 } : { width: 200 }}
           />
           <button
             onClick={handleAdd}
-            style={{ display: 'flex', alignItems: 'center', gap: 4, padding: '6px 12px',
-                     borderRadius: 6, background: 'var(--accent)', color: '#fff', fontWeight: 600 }}
+            title="Add node"
+            style={{ display: 'flex', alignItems: 'center', gap: 4, padding: isMobile ? '8px 10px' : '6px 12px',
+                     borderRadius: 6, background: 'var(--accent)', color: '#fff', fontWeight: 600, flexShrink: 0 }}
           >
-            <Plus size={14} /> Add
+            <Plus size={14} /> {!isMobile && 'Add'}
           </button>
         </div>
       </div>
