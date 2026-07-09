@@ -2,8 +2,11 @@
   "mcpServers": {
     "brainhub": {
       "type": "http",
-      "url": "http://localhost:8000/mcp",
-      "description": "BrainHub knowledge and planning system. Tools: list/create/update/delete nodes, link nodes, semantic search, list projects."
+      "url": "http://localhost:8000/mcp/mcp",
+      "headers": {
+        "Authorization": "Bearer ${BRAINHUB_API_TOKEN}"
+      },
+      "description": "BrainHub knowledge and planning system. Tools: list/create/update/delete nodes, link nodes, semantic search, list projects. Token comes from BRAINHUB_API_TOKEN in the environment (see brainhub/.env)."
     }
   }
 }

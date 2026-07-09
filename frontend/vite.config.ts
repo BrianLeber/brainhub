@@ -9,6 +9,10 @@ export default defineConfig({
         target: process.env.VITE_API_URL || 'http://localhost:8000',
         rewrite: (path) => path.replace(/^\/api/, ''),
         changeOrigin: true,
+        // Auth is injected proxy-side so the token never reaches the browser
+        ...(process.env.BRAINHUB_API_TOKEN
+          ? { headers: { Authorization: `Bearer ${process.env.BRAINHUB_API_TOKEN}` } }
+          : {}),
       },
     },
   },

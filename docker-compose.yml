@@ -28,6 +28,7 @@ services:
       DATABASE_URL: postgresql+asyncpg://brainhub:${POSTGRES_PASSWORD:-brainhub_dev}@postgres:5432/brainhub
       DATABASE_URL_SYNC: postgresql://brainhub:${POSTGRES_PASSWORD:-brainhub_dev}@postgres:5432/brainhub
       SECRET_KEY: ${SECRET_KEY:-dev_secret_key_change_in_prod}
+      API_TOKEN: ${BRAINHUB_API_TOKEN:-}
       EMBED_MODEL: all-MiniLM-L6-v2
     ports:
       - "8000:8000"
@@ -48,6 +49,7 @@ services:
     restart: unless-stopped
     environment:
       VITE_API_URL: http://api:8000
+      BRAINHUB_API_TOKEN: ${BRAINHUB_API_TOKEN:-}
     ports:
       - "3002:3000"
     depends_on:
